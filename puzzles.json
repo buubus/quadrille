@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-07-26",
+ "generated": "2026-12-09",
  "tiers": {
   "1": "Découverte",
   "2": "Confirmé",
@@ -9,13 +9,13 @@
   "5": "Diabolique"
  },
  "weeklyRamp": {
+  "0": 5,
   "1": 1,
   "2": 2,
   "3": 2,
   "4": 3,
   "5": 3,
-  "6": 4,
-  "0": 5
+  "6": 4
  },
  "groupColours": [
   "#F2EEE4",
@@ -9210,6 +9210,1072 @@
       "OFFERT",
       "SOUFFERT",
       "FERTILE"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Insectes",
+     "words": [
+      "ABEILLE",
+      "LIBELLULE",
+      "COCCINELLE",
+      "SAUTERELLE"
+     ]
+    },
+    {
+     "name": "Légumes verts",
+     "words": [
+      "ÉPINARD",
+      "POIREAU",
+      "BROCOLI",
+      "ARTICHAUT"
+     ]
+    },
+    {
+     "name": "Dans une trousse",
+     "words": [
+      "STYLO",
+      "GOMME",
+      "RÈGLE",
+      "CRAYON"
+     ]
+    },
+    {
+     "name": "___ DE TERRE",
+     "words": [
+      "POMME",
+      "TREMBLEMENT",
+      "VER",
+      "MOTTE"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Sports de raquette",
+     "words": [
+      "BADMINTON",
+      "SQUASH",
+      "PADEL",
+      "PING-PONG"
+     ]
+    },
+    {
+     "name": "Pièces de la maison",
+     "words": [
+      "CUISINE",
+      "SALON",
+      "CHAMBRE",
+      "GRENIER"
+     ]
+    },
+    {
+     "name": "Animaux de la savane",
+     "words": [
+      "GIRAFE",
+      "ZÈBRE",
+      "HIPPOPOTAME",
+      "GNOU"
+     ]
+    },
+    {
+     "name": "Mots cachant un ÉTÉ",
+     "words": [
+      "SOCIÉTÉ",
+      "MÉTÉO",
+      "PIÉTÉ",
+      "FÊTE"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Fruits rouges",
+     "words": [
+      "FRAISE",
+      "FRAMBOISE",
+      "GROSEILLE",
+      "CASSIS"
+     ]
+    },
+    {
+     "name": "Métiers de la santé",
+     "words": [
+      "INFIRMIER",
+      "DENTISTE",
+      "KINÉ",
+      "SAGE-FEMME"
+     ]
+    },
+    {
+     "name": "Transports en ville",
+     "words": [
+      "TRAM",
+      "MÉTRO",
+      "BUS",
+      "TAXI"
+     ]
+    },
+    {
+     "name": "___ DE PÂQUES",
+     "words": [
+      "ŒUF",
+      "LUNDI",
+      "CLOCHE",
+      "LAPIN"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Poissons d'eau douce",
+     "words": [
+      "BROCHET",
+      "CARPE",
+      "PERCHE",
+      "SANDRE"
+     ]
+    },
+    {
+     "name": "Vêtements d'été",
+     "words": [
+      "SHORT",
+      "DÉBARDEUR",
+      "BERMUDA",
+      "PARÉO"
+     ]
+    },
+    {
+     "name": "Sports d'hiver",
+     "words": [
+      "SKI",
+      "LUGE",
+      "CURLING",
+      "BIATHLON"
+     ]
+    },
+    {
+     "name": "Synonymes de « maison »",
+     "words": [
+      "DEMEURE",
+      "LOGIS",
+      "BICOQUE",
+      "BARAQUE"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Races de chiens",
+     "words": [
+      "CANICHE",
+      "LABRADOR",
+      "TECKEL",
+      "BOULEDOGUE"
+     ]
+    },
+    {
+     "name": "Couleurs de l'arc-en-ciel",
+     "words": [
+      "ROUGE",
+      "ORANGE",
+      "VERT",
+      "VIOLET"
+     ]
+    },
+    {
+     "name": "Le bras",
+     "words": [
+      "COUDE",
+      "POIGNET",
+      "ÉPAULE",
+      "AVANT-BRAS"
+     ]
+    },
+    {
+     "name": "Va avec CAFÉ",
+     "words": [
+      "CUILLÈRE",
+      "TASSE",
+      "MOULIN",
+      "GRAIN"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Mammifères marins",
+     "words": [
+      "BALEINE",
+      "DAUPHIN",
+      "PHOQUE",
+      "MORSE"
+     ]
+    },
+    {
+     "name": "Jeux de société",
+     "words": [
+      "MONOPOLY",
+      "SCRABBLE",
+      "CLUEDO",
+      "DAMES"
+     ]
+    },
+    {
+     "name": "Fêtes de l'année",
+     "words": [
+      "NOËL",
+      "PÂQUES",
+      "TOUSSAINT",
+      "CARNAVAL"
+     ]
+    },
+    {
+     "name": "Synonymes de « très »",
+     "words": [
+      "VACHEMENT",
+      "DRÔLEMENT",
+      "ÉNORMÉMENT",
+      "RUDEMENT"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Pays d'Europe",
+     "words": [
+      "ESPAGNE",
+      "PORTUGAL",
+      "GRÈCE",
+      "IRLANDE"
+     ]
+    },
+    {
+     "name": "Capitales africaines",
+     "words": [
+      "DAKAR",
+      "NAIROBI",
+      "RABAT",
+      "BAMAKO"
+     ]
+    },
+    {
+     "name": "Pâtisseries françaises",
+     "words": [
+      "ÉCLAIR",
+      "MILLEFEUILLE",
+      "OPÉRA",
+      "RELIGIEUSE"
+     ]
+    },
+    {
+     "name": "___ DE POCHE",
+     "words": [
+      "ARGENT",
+      "LAMPE",
+      "LIVRE",
+      "MOUCHOIR"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Oiseaux du jardin",
+     "words": [
+      "MÉSANGE",
+      "ROUGE-GORGE",
+      "MOINEAU",
+      "PINSON"
+     ]
+    },
+    {
+     "name": "Légumes secs",
+     "words": [
+      "LENTILLE",
+      "HARICOT",
+      "FÈVE",
+      "FLAGEOLET"
+     ]
+    },
+    {
+     "name": "Accessoires de mode",
+     "words": [
+      "CEINTURE",
+      "CRAVATE",
+      "FOULARD",
+      "BRETELLES"
+     ]
+    },
+    {
+     "name": "Synonymes de « fatigué »",
+     "words": [
+      "CREVÉ",
+      "ÉPUISÉ",
+      "LESSIVÉ",
+      "VANNÉ"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Fromages italiens",
+     "words": [
+      "PARMESAN",
+      "MOZZARELLA",
+      "RICOTTA",
+      "MASCARPONE"
+     ]
+    },
+    {
+     "name": "Villes de la Côte d'Azur",
+     "words": [
+      "NICE",
+      "CANNES",
+      "ANTIBES",
+      "MENTON"
+     ]
+    },
+    {
+     "name": "Instruments à clavier",
+     "words": [
+      "PIANO",
+      "ORGUE",
+      "CLAVECIN",
+      "ACCORDÉON"
+     ]
+    },
+    {
+     "name": "MAL DE ___",
+     "words": [
+      "MER",
+      "TÊTE",
+      "DOS",
+      "VENTRE"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Fruits exotiques",
+     "words": [
+      "MANGUE",
+      "ANANAS",
+      "PAPAYE",
+      "LITCHI"
+     ]
+    },
+    {
+     "name": "Au restaurant",
+     "words": [
+      "SERVEUR",
+      "MENU",
+      "ADDITION",
+      "POURBOIRE"
+     ]
+    },
+    {
+     "name": "Animaux de la forêt",
+     "words": [
+      "SANGLIER",
+      "CERF",
+      "CHEVREUIL",
+      "ÉCUREUIL"
+     ]
+    },
+    {
+     "name": "Mots cachant un MOT",
+     "words": [
+      "MOTO",
+      "MOTEUR",
+      "ÉMOTION",
+      "MARMOTTE"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Rongeurs",
+     "words": [
+      "HAMSTER",
+      "CASTOR",
+      "LOIR",
+      "MULOT"
+     ]
+    },
+    {
+     "name": "Appareils ménagers",
+     "words": [
+      "FOUR",
+      "FRIGO",
+      "LAVE-LINGE",
+      "ASPIRATEUR"
+     ]
+    },
+    {
+     "name": "Sports collectifs",
+     "words": [
+      "HANDBALL",
+      "VOLLEY",
+      "BASKET",
+      "RUGBY"
+     ]
+    },
+    {
+     "name": "___ D'OR",
+     "words": [
+      "BOUTON",
+      "NOCES",
+      "LINGOT",
+      "BALLON"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Héros de bande dessinée",
+     "words": [
+      "TINTIN",
+      "ASTÉRIX",
+      "GASTON",
+      "SPIROU"
+     ]
+    },
+    {
+     "name": "Reptiles",
+     "words": [
+      "LÉZARD",
+      "SERPENT",
+      "CROCODILE",
+      "IGUANE"
+     ]
+    },
+    {
+     "name": "Légumes du potager",
+     "words": [
+      "TOMATE",
+      "POIVRON",
+      "AUBERGINE",
+      "COURGETTE"
+     ]
+    },
+    {
+     "name": "Synonymes de « joli »",
+     "words": [
+      "MIGNON",
+      "CHARMANT",
+      "RAVISSANT",
+      "GRACIEUX"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Métiers du droit",
+     "words": [
+      "AVOCAT",
+      "JUGE",
+      "NOTAIRE",
+      "HUISSIER"
+     ]
+    },
+    {
+     "name": "Trousse de secours",
+     "words": [
+      "PANSEMENT",
+      "COMPRESSE",
+      "SPARADRAP",
+      "ATTELLE"
+     ]
+    },
+    {
+     "name": "Rapaces nocturnes",
+     "words": [
+      "HIBOU",
+      "CHOUETTE",
+      "EFFRAIE",
+      "GRAND-DUC"
+     ]
+    },
+    {
+     "name": "___ DE CLASSE",
+     "words": [
+      "SALLE",
+      "CAMARADE",
+      "LUTTE",
+      "CONSEIL"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Plats régionaux",
+     "words": [
+      "CASSOULET",
+      "BOUILLABAISSE",
+      "TARTIFLETTE",
+      "RATATOUILLE"
+     ]
+    },
+    {
+     "name": "Dans le lit",
+     "words": [
+      "OREILLER",
+      "COUETTE",
+      "DRAP",
+      "TRAVERSIN"
+     ]
+    },
+    {
+     "name": "Bijoux",
+     "words": [
+      "BAGUE",
+      "COLLIER",
+      "BRACELET",
+      "BROCHE"
+     ]
+    },
+    {
+     "name": "TOUR DE ___",
+     "words": [
+      "MAGIE",
+      "FRANCE",
+      "PISTE",
+      "CONTRÔLE"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Animaux d'Australie",
+     "words": [
+      "KANGOUROU",
+      "KOALA",
+      "ÉMEU",
+      "WOMBAT"
+     ]
+    },
+    {
+     "name": "Métiers du spectacle",
+     "words": [
+      "ACTEUR",
+      "DANSEUR",
+      "CHANTEUR",
+      "MAGICIEN"
+     ]
+    },
+    {
+     "name": "Au petit-déjeuner",
+     "words": [
+      "TARTINE",
+      "CONFITURE",
+      "BEURRE",
+      "JUS"
+     ]
+    },
+    {
+     "name": "Mots cachant un VER",
+     "words": [
+      "HIVER",
+      "COUVERT",
+      "TRAVERS",
+      "RIVERAIN"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Sports de combat",
+     "words": [
+      "KARATÉ",
+      "BOXE",
+      "LUTTE",
+      "TAEKWONDO"
+     ]
+    },
+    {
+     "name": "Matières scolaires",
+     "words": [
+      "HISTOIRE",
+      "GÉOGRAPHIE",
+      "FRANÇAIS",
+      "MUSIQUE"
+     ]
+    },
+    {
+     "name": "Salades",
+     "words": [
+      "LAITUE",
+      "ROQUETTE",
+      "MÂCHE",
+      "FRISÉE"
+     ]
+    },
+    {
+     "name": "___ DE NEIGE",
+     "words": [
+      "BONHOMME",
+      "BOULE",
+      "FLOCON",
+      "TEMPÊTE"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Mers",
+     "words": [
+      "MÉDITERRANÉE",
+      "BALTIQUE",
+      "CARAÏBES",
+      "ADRIATIQUE"
+     ]
+    },
+    {
+     "name": "Volailles",
+     "words": [
+      "CANARD",
+      "OIE",
+      "DINDE",
+      "PINTADE"
+     ]
+    },
+    {
+     "name": "Chaussures",
+     "words": [
+      "BOTTE",
+      "SANDALE",
+      "ESPADRILLE",
+      "MOCASSIN"
+     ]
+    },
+    {
+     "name": "___ AU LAIT",
+     "words": [
+      "CAFÉ",
+      "RIZ",
+      "PAIN",
+      "CHOCOLAT"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Massifs montagneux français",
+     "words": [
+      "ALPES",
+      "PYRÉNÉES",
+      "VOSGES",
+      "JURA"
+     ]
+    },
+    {
+     "name": "Pierres précieuses",
+     "words": [
+      "DIAMANT",
+      "RUBIS",
+      "SAPHIR",
+      "ÉMERAUDE"
+     ]
+    },
+    {
+     "name": "Jouets",
+     "words": [
+      "POUPÉE",
+      "TOUPIE",
+      "PELUCHE",
+      "CERF-VOLANT"
+     ]
+    },
+    {
+     "name": "Mots cachant un PAN",
+     "words": [
+      "PANIER",
+      "PANTALON",
+      "PANNEAU",
+      "ÉPANOUI"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Boissons fraîches",
+     "words": [
+      "LIMONADE",
+      "SIROP",
+      "DIABOLO",
+      "ORANGEADE"
+     ]
+    },
+    {
+     "name": "Conifères",
+     "words": [
+      "SAPIN",
+      "PIN",
+      "CÈDRE",
+      "IF"
+     ]
+    },
+    {
+     "name": "Dans le jardin",
+     "words": [
+      "PELOUSE",
+      "HAIE",
+      "POTAGER",
+      "BALANÇOIRE"
+     ]
+    },
+    {
+     "name": "___ DE SOLEIL",
+     "words": [
+      "COUP",
+      "LUNETTES",
+      "RAYON",
+      "CRÈME"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Gâteaux",
+     "words": [
+      "FRAISIER",
+      "FORÊT-NOIRE",
+      "BAVAROIS",
+      "SAVARIN"
+     ]
+    },
+    {
+     "name": "Sports nautiques",
+     "words": [
+      "VOILE",
+      "SURF",
+      "PLONGÉE",
+      "CANOË"
+     ]
+    },
+    {
+     "name": "Grandes villes du monde",
+     "words": [
+      "TOKYO",
+      "LONDRES",
+      "MOSCOU",
+      "PÉKIN"
+     ]
+    },
+    {
+     "name": "___ DE BAIN",
+     "words": [
+      "SALLE",
+      "MAILLOT",
+      "SERVIETTE",
+      "BONNET"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Races de chats",
+     "words": [
+      "PERSAN",
+      "SIAMOIS",
+      "SPHYNX",
+      "BENGAL"
+     ]
+    },
+    {
+     "name": "Matériel de peintre",
+     "words": [
+      "PINCEAU",
+      "CHEVALET",
+      "PALETTE",
+      "FUSAIN"
+     ]
+    },
+    {
+     "name": "Dans les airs",
+     "words": [
+      "AVION",
+      "HÉLICOPTÈRE",
+      "MONTGOLFIÈRE",
+      "PLANEUR"
+     ]
+    },
+    {
+     "name": "Synonymes de « peur »",
+     "words": [
+      "FROUSSE",
+      "TROUILLE",
+      "PANIQUE",
+      "EFFROI"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Herbes de Provence",
+     "words": [
+      "THYM",
+      "ROMARIN",
+      "ORIGAN",
+      "SARRIETTE"
+     ]
+    },
+    {
+     "name": "À l'école",
+     "words": [
+      "CARTABLE",
+      "TABLEAU",
+      "CRAIE",
+      "PUPITRE"
+     ]
+    },
+    {
+     "name": "Animaux marins",
+     "words": [
+      "PIEUVRE",
+      "MÉDUSE",
+      "CRABE",
+      "CALMAR"
+     ]
+    },
+    {
+     "name": "___ DE FER",
+     "words": [
+      "CHEMIN",
+      "BRAS",
+      "ÂGE",
+      "RIDEAU"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Fruits d'automne",
+     "words": [
+      "POIRE",
+      "COING",
+      "CHÂTAIGNE",
+      "RAISIN"
+     ]
+    },
+    {
+     "name": "Instruments de mesure",
+     "words": [
+      "THERMOMÈTRE",
+      "BAROMÈTRE",
+      "BALANCE",
+      "RÈGLE"
+     ]
+    },
+    {
+     "name": "Commerçants",
+     "words": [
+      "BOUCHER",
+      "FLEURISTE",
+      "POISSONNIER",
+      "FROMAGER"
+     ]
+    },
+    {
+     "name": "Mots cachant un MUR",
+     "words": [
+      "MURMURE",
+      "MÛRIR",
+      "MURAILLE",
+      "SAUMURE"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Singes",
+     "words": [
+      "GORILLE",
+      "CHIMPANZÉ",
+      "ORANG-OUTAN",
+      "BABOUIN"
+     ]
+    },
+    {
+     "name": "Parties d'une fleur",
+     "words": [
+      "PÉTALE",
+      "TIGE",
+      "PISTIL",
+      "ÉTAMINE"
+     ]
+    },
+    {
+     "name": "Vaisselle",
+     "words": [
+      "ASSIETTE",
+      "BOL",
+      "SALADIER",
+      "SOUCOUPE"
+     ]
+    },
+    {
+     "name": "Avoir le moral à zéro",
+     "words": [
+      "CAFARD",
+      "BLUES",
+      "BOURDON",
+      "SPLEEN"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Épreuves d'athlétisme",
+     "words": [
+      "SPRINT",
+      "MARATHON",
+      "HAIES",
+      "JAVELOT"
+     ]
+    },
+    {
+     "name": "Oiseaux exotiques",
+     "words": [
+      "PERROQUET",
+      "TOUCAN",
+      "COLIBRI",
+      "FLAMANT"
+     ]
+    },
+    {
+     "name": "Monuments du monde",
+     "words": [
+      "COLISÉE",
+      "ALHAMBRA",
+      "PARTHÉNON",
+      "KREMLIN"
+     ]
+    },
+    {
+     "name": "Mots cachant un COU",
+     "words": [
+      "COUTEAU",
+      "COUSSIN",
+      "COULEUR",
+      "ÉCOUTE"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "name": "Pirates",
+     "words": [
+      "CORSAIRE",
+      "FLIBUSTIER",
+      "BOUCANIER",
+      "FORBAN"
+     ]
+    },
+    {
+     "name": "Fleurs",
+     "words": [
+      "TULIPE",
+      "ORCHIDÉE",
+      "LYS",
+      "ŒILLET"
+     ]
+    },
+    {
+     "name": "Styles de musique",
+     "words": [
+      "ROCK",
+      "JAZZ",
+      "REGGAE",
+      "RAP"
+     ]
+    },
+    {
+     "name": "___ DE CHAMBRE",
+     "words": [
+      "ROBE",
+      "POT",
+      "FEMME",
+      "VALET"
      ]
     }
    ]

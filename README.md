@@ -27,9 +27,9 @@ Merci d'indiquer le **numéro de grille** et la **version** affichés en bas de 
 
 | | |
 |---|---|
-| Grilles | 224 |
+| Grilles | 250 (50 par niveau) |
 | Niveaux | 5 |
-| Rotation | ~7,4 mois avant répétition |
+| Rotation | ~11,5 mois pour lundi, samedi et dimanche ; ~5,8 mois du mardi au vendredi (deux jours par niveau) |
 | Contenu | intégralement original |
 
 ## Vie privée
