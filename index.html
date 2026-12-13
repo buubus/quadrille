@@ -130,6 +130,11 @@
   .arch .s{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
   .arch .s.won{color:var(--lv1)}
   .arch .s.lost{color:#D5202E}
+  .arch .s.locked{color:var(--muted);opacity:.7}
+  .unlock{text-align:center;padding:8px 4px 4px}
+  .unlock h2{font-size:22px;font-weight:800;margin:0 0 10px}
+  .unlock p{font-size:14px;line-height:1.5;margin:0 0 12px}
+  .unlock .small{font-size:12px;opacity:.75}
 
   /* --- légende --- */
   .legend{display:flex;gap:14px;justify-content:center;margin-top:18px;flex-wrap:wrap}
@@ -200,12 +205,31 @@
     <p class="stamp">
       <span id="buildStamp"></span>
       <a id="feedback" class="hidden" href="#">Votre avis</a>
+      <a id="adChoices" class="hidden" href="#">Publicité : mes choix</a>
     </p>
   </section>
 
   <section id="viewArchive" class="hidden">
     <div class="archlist" id="archlist"></div>
     <div class="actions"><button class="btn" id="btnBack">Retour au jeu</button></div>
+  </section>
+
+  <!-- Écran d'achat : utilisé seulement dans l'application Android. -->
+  <section id="viewUnlock" class="hidden">
+    <div class="unlock">
+      <h2>Toutes les archives</h2>
+      <p>La grille du jour reste gratuite. Pour rejouer toutes les grilles passées
+         et les grilles au hasard, sans publicité, débloquez les archives.</p>
+      <p class="small">Un seul paiement, pas d'abonnement. L'achat est lié à votre compte Google
+         et revient si vous changez de téléphone.</p>
+      <div class="actions">
+        <button class="btn solid" id="btnBuy">Débloquer</button>
+      </div>
+      <div class="actions">
+        <button class="btn small" id="btnRestore">Restaurer mon achat</button>
+        <button class="btn small" id="btnUnlockBack">Retour</button>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -397,7 +421,14 @@
   var elGrid=$("grid"), elSolved=$("solved"), elMist=$("mist"), elActions=$("actions"),
       elResult=$("result"), elToast=$("toast"), elDateline=$("dateline"), elSub=$("plaqueSub"),
       elLegend=$("legend"), elArchList=$("archlist"),
-      elViewGame=$("viewGame"), elViewArch=$("viewArchive");
+      elViewGame=$("viewGame"), elViewArch=$("viewArchive"), elViewUnlock=$("viewUnlock");
+
+  /* ---------------- application Android ----------------
+   * Dans l'application, app.js fournit window.QuadrilleApp : achat unique
+   * qui débloque les archives et retire la publicité. Sur le site web,
+   * APP est null et tout reste comme avant. */
+  var APP = window.QuadrilleApp || null;
+  function locked(){ return !!(APP && !APP.unlocked()); }
 
   /* ---------------- toast ---------------- */
   var toastTimer=null;
@@ -600,6 +631,7 @@
     }
     render();
     renderArchive();
+    if(APP) APP.onFinished(S.dateKey===S.today);
   }
 
   function shareText(){
@@ -628,7 +660,7 @@
   function renderArchive(){
     elArchList.innerHTML="";
     var n=dayNumber(S.today);
-    var count=Math.min(n,30);
+    var count=APP ? n : Math.min(n,30);   /* l'application montre toutes les archives */
     for(var i=0;i<count;i++){
       (function(){
         var k=shiftKey(S.today,-i);
@@ -644,10 +676,14 @@
         d.appendChild(document.createElement("br")); d.appendChild(bd);
         var s=document.createElement("span");
         s.className="s"+(rec&&rec.status==="won"?" won":rec&&rec.status==="lost"?" lost":"");
+        var isLocked = locked() && k!==S.today;
         s.textContent = rec&&rec.status==="won" ? "R\u00E9solue"
-                      : rec&&rec.status==="lost" ? "\u00C9chou\u00E9e" : "\u00C0 jouer";
+                      : rec&&rec.status==="lost" ? "\u00C9chou\u00E9e"
+                      : isLocked ? "Archive" : "\u00C0 jouer";
+        if(isLocked && !rec) s.className="s locked";
         b.appendChild(d); b.appendChild(s);
         b.addEventListener("click", function(){
+          if(locked() && k!==S.today){ showUnlock(); return; }
           S.bonus=null; S.dateKey=k;
           showView("game");
           loadPuzzle();
@@ -660,10 +696,28 @@
   function showView(v){
     elViewGame.classList.toggle("hidden", v!=="game");
     elViewArch.classList.toggle("hidden", v!=="archive");
+    elViewUnlock.classList.toggle("hidden", v!=="unlock");
+  }
+
+  /* ---------------- achat (application seulement) ---------------- */
+  var buying=false;
+  function renderUnlock(){
+    if(!APP) return;
+    var price=APP.price();
+    $("btnBuy").textContent = price ? "D\u00E9bloquer pour "+price : "D\u00E9bloquer";
+  }
+  function showUnlock(){ renderUnlock(); showView("unlock"); }
+  function afterPurchase(r){
+    buying=false;
+    if(r==="ok"){ flash("Archives d\u00E9bloqu\u00E9es. Merci !"); renderArchive(); showView("archive"); }
+    else if(r==="pending") flash("Paiement en attente. Les archives s'ouvriront une fois le paiement confirm\u00E9.");
+    else if(r==="none") flash("Aucun achat trouv\u00E9 sur ce compte Google.");
+    else if(r==="error") flash("Achat impossible pour l'instant. V\u00E9rifiez votre connexion.");
   }
 
   /* ---------------- grille au hasard ---------------- */
   function randomGrid(){
+    if(locked()){ showUnlock(); return; }
     var todayIdx = ((dayNumber(S.today)-1)%PUZZLES.length+PUZZLES.length)%PUZZLES.length;
     var idx;
     do { idx = Math.floor(Math.random()*PUZZLES.length); }
@@ -692,6 +746,21 @@
   $("btnGenResult").addEventListener("click", randomGrid);
   $("btnArchive").addEventListener("click", function(){ renderArchive(); showView("archive"); });
   $("btnBack").addEventListener("click", function(){ showView("game"); });
+  $("btnUnlockBack").addEventListener("click", function(){ showView("game"); });
+  $("btnBuy").addEventListener("click", function(){
+    if(!APP || buying) return;
+    buying=true; APP.buy().then(afterPurchase, function(){ afterPurchase("error"); });
+  });
+  $("btnRestore").addEventListener("click", function(){
+    if(!APP || buying) return;
+    buying=true; APP.restore().then(afterPurchase, function(){ afterPurchase("error"); });
+  });
+  function renderAdChoices(){ $("adChoices").classList.toggle("hidden", !locked()); }
+  $("adChoices").addEventListener("click", function(e){ e.preventDefault(); if(APP) APP.privacyOptions(); });
+  if(APP){
+    APP.onChange(function(){ renderUnlock(); renderArchive(); renderAdChoices(); });
+    renderAdChoices();
+  }
   $("btnToday").addEventListener("click", function(){
     S.bonus=null; S.dateKey=S.today; loadPuzzle();
   });
