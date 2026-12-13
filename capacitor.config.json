@@ -1,0 +1,8 @@
+{
+  "appId": "com.quadrille.jeu",
+  "appName": "Quadrille",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#ffffff"
+  }
+}

@@ -1,0 +1,48 @@
+# Builds a test version of the Android app (a debug APK) on every push to a
+# branch that touches the game or the app. Download it from the run's
+# "Artifacts" section and install it on an Android phone to try it.
+name: Android test build
+
+on:
+  push:
+    paths:
+      - "index.html"
+      - "android/**"
+      - "capacitor.config.json"
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Check the grids
+        run: npm ci && npm run validate
+
+      - name: Copy the game into the app
+        run: npm run sync
+
+      - name: Build the test APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quadrille-test-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
