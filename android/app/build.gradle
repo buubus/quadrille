@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "com.quadrille.jeu"
+    namespace = "com.cornishconsulting.quadrille"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.quadrille.jeu"
+        applicationId "com.cornishconsulting.quadrille"
         minSdkVersion rootProject.ext.minSdkVersion
         // Google Play needs a higher versionCode for every upload. The release
         // workflow passes the GitHub run number; local builds use 1.

@@ -1,4 +1,4 @@
-package com.quadrille.jeu;
+package com.cornishconsulting.quadrille;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
