@@ -13,7 +13,9 @@ android {
     defaultConfig {
         applicationId "com.quadrille.jeu"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
+        // Google Play needs a higher versionCode for every upload. The release
+        // workflow passes the GitHub run number; local builds use 1.
+        versionCode((System.getenv("VERSION_CODE") ?: "1") as Integer)
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -22,9 +24,27 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Upload key for Google Play. Its file and passwords come from GitHub
+    // secrets in the release workflow and are never stored in the repository.
+    signingConfigs {
+        release {
+            def ks = System.getenv("UPLOAD_KEYSTORE_PATH")
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("UPLOAD_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("UPLOAD_KEY_ALIAS")
+                keyPassword System.getenv("UPLOAD_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
-            minifyEnabled true
+            if (System.getenv("UPLOAD_KEYSTORE_PATH")) {
+                signingConfig signingConfigs.release
+            }
+            // Kept off: the game is small, and shrinking can break the
+            // purchase and ad plugins without a clear error.
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

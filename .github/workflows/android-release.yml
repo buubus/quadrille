@@ -1,0 +1,65 @@
+# Builds the signed app bundle (.aab) to upload to Google Play.
+# Run it by hand from the Actions tab ("Run workflow"). The bundle appears in
+# the run's "Artifacts" section.
+#
+# Needs four repository secrets (Settings > Secrets and variables > Actions):
+#   UPLOAD_KEYSTORE_BASE64   the upload key file, base64-encoded
+#   UPLOAD_KEYSTORE_PASSWORD
+#   UPLOAD_KEY_ALIAS
+#   UPLOAD_KEY_PASSWORD
+name: Android release bundle
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Check the grids
+        run: npm ci && npm run validate
+
+      - name: Copy the game into the app
+        run: npm run sync
+
+      - name: Restore the upload key
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$UPLOAD_KEYSTORE_BASE64" ]; then
+            echo "::error::The UPLOAD_KEYSTORE_BASE64 secret is missing."
+            exit 1
+          fi
+          echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+
+      - name: Build the signed bundle
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          UPLOAD_KEYSTORE_PATH: ${{ runner.temp }}/upload.jks
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: ./gradlew bundleRelease
+
+      - name: Remove the key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quadrille-release-aab-${{ github.run_number }}
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30
