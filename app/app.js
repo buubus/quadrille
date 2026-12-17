@@ -67,21 +67,30 @@
   }
 
   /* ---------------- achat ---------------- */
+  /* États Google Play (Purchase.PurchaseState), renvoyés en texte par le
+     module : "1" = payé, "2" = paiement en attente (par exemple en espèces
+     dans un commerce). */
+  var PAID = "1", WAITING = "2";
   function owned(purchases) {
     return (purchases || []).some(function (p) {
-      return p.productIdentifier === PRODUCT_ID && String(p.purchaseState) === "1";
+      return p.productIdentifier === PRODUCT_ID && String(p.purchaseState) === PAID;
     });
   }
   function pending(purchases) {
     return (purchases || []).some(function (p) {
-      return p.productIdentifier === PRODUCT_ID && String(p.purchaseState) === "0";
+      return p.productIdentifier === PRODUCT_ID && String(p.purchaseState) === WAITING;
     });
   }
 
   /* Demande à Google Play ce que le joueur possède. Si Google ne répond pas
-     (pas de réseau), on garde la dernière réponse connue. */
+     (pas de réseau), on garde la dernière réponse connue.
+     restorePurchases confirme d'abord à Google les achats payés mais pas
+     encore confirmés (paiement en attente devenu payé, application fermée
+     pendant l'achat). Google rembourse un achat non confirmé sous 3 jours. */
   function refresh() {
-    return call("NativePurchases", "getPurchases", { productType: "inapp" }).then(function (r) {
+    return call("NativePurchases", "restorePurchases")["catch"](function () {}).then(function () {
+      return call("NativePurchases", "getPurchases", { productType: "inapp" });
+    }).then(function (r) {
       setUnlocked(owned(r && r.purchases));
       return state.unlocked;
     }, function () { return state.unlocked; });
@@ -103,11 +112,13 @@
       productType: "inapp",
       isConsumable: false
     }).then(function (t) {
-      if (t && String(t.purchaseState) === "0") return "pending";
+      if (t && String(t.purchaseState) === WAITING) return "pending";
       setUnlocked(true);
       return "ok";
     }, function (err) {
-      var msg = String((err && (err.code || err.message)) || "").toLowerCase();
+      var code = String((err && err.code) || "");
+      var msg = (code + " " + String((err && err.message) || "")).toLowerCase();
+      if (code === "PURCHASE_PENDING") return "pending";
       if (msg.indexOf("cancel") >= 0) return "cancelled";
       if (msg.indexOf("already") >= 0 || msg.indexOf("owned") >= 0) {
         return refresh().then(function (ok) { return ok ? "ok" : "error"; });
@@ -202,5 +213,15 @@
   refresh().then(function () {
     loadPrice();
     if (!state.unlocked) startAds();
+  });
+
+  /* Un paiement en attente peut aboutir pendant que l'application est en
+     arrière-plan : on revérifie quand le joueur y revient. */
+  var lastCheck = Date.now();
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible") return;
+    if (Date.now() - lastCheck < 60000) return;
+    lastCheck = Date.now();
+    refresh();
   });
 })();

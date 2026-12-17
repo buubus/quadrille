@@ -510,7 +510,7 @@
     $("btnClear").disabled = S.selected.length===0;
     $("btnSubmit").disabled = S.selected.length!==4;
     $("btnToday").classList.toggle("hidden", !S.bonus);
-    $("btnGen").classList.toggle("hidden", S.status!=="playing");
+    $("btnGen").classList.toggle("hidden", !APP || S.status!=="playing");
 
     /* résultat */
     if(S.status==="playing"){
@@ -716,16 +716,25 @@
   }
 
   /* ---------------- grille au hasard ---------------- */
+  /* Seulement des grilles deja parues comme grille du jour, jamais celle
+     d'aujourd'hui : sinon on devoilerait les grilles des jours a venir. */
+  function pastGrids(){
+    var seen=[], todays=entryForKey(S.today), n=dayNumber(S.today);
+    for(var i=1;i<n;i++){
+      var e=entryForKey(shiftKey(S.today,-i));
+      if(e!==todays && seen.indexOf(e)<0) seen.push(e);
+    }
+    return seen;
+  }
   function randomGrid(){
     if(locked()){ showUnlock(); return; }
-    var todayIdx = ((dayNumber(S.today)-1)%PUZZLES.length+PUZZLES.length)%PUZZLES.length;
-    var idx;
-    do { idx = Math.floor(Math.random()*PUZZLES.length); }
-    while(PUZZLES.length>1 && idx===todayIdx);
+    var pool=pastGrids();
+    if(!pool.length) return;
+    var pick=pool[Math.floor(Math.random()*pool.length)];
 
     S.bonus = {
-      lvl: PUZZLES[idx].lvl,
-      groups: PUZZLES[idx].g.map(function(g,i){
+      lvl: pick.lvl,
+      groups: pick.g.map(function(g,i){
         return {name:g.name, words:g.words.slice(), level:i};
       }),
       seed: Math.floor(Math.random()*1e9)
@@ -755,6 +764,12 @@
     if(!APP || buying) return;
     buying=true; APP.restore().then(afterPurchase, function(){ afterPurchase("error"); });
   });
+  /* Sur le site web, seule la grille du jour est proposee : les archives
+     et les grilles au hasard sont reservees a l'application. */
+  if(!APP){
+    $("btnArchive").classList.add("hidden");
+    $("btnGenResult").classList.add("hidden");
+  }
   function renderAdChoices(){ $("adChoices").classList.toggle("hidden", !locked()); }
   $("adChoices").addEventListener("click", function(e){ e.preventDefault(); if(APP) APP.privacyOptions(); });
   if(APP){
