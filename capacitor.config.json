@@ -1,0 +1,8 @@
+{
+  "appId": "com.cornishconsulting.quadrille",
+  "appName": "Quadrille",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#ffffff"
+  }
+}
